@@ -1,0 +1,22 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local dashboard state
+data/*.sqlite3
+data/*.sqlite3-*
+
+# Large local AI runtimes and model weights. These are documented in
+# docs/dependency-inventory.md and should be reinstalled/downloaded locally.
+external/**/.git/
+external/**/.venv/
+external/ComfyUI/models/
+external/LivePortrait/pretrained_weights/
+models/**/*.onnx
+models/**/*.pth
+models/**/*.safetensors
+
+
+# Local binaries
+/bin/ffmpeg

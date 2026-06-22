@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilot Metrics</title>
+  <style>
+    body { margin: 0; background: #111014; color: #f7f1e8; font-family: Arial, sans-serif; }
+    header { padding: 24px 32px; border-bottom: 1px solid #302d35; }
+    main { padding: 24px 32px; display: grid; gap: 18px; }
+    a { color: #f3d38a; text-decoration: none; font-weight: 700; }
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .summary div, article { border: 1px solid #34313a; background: #18171d; border-radius: 8px; padding: 14px; }
+    form { display: grid; grid-template-columns: repeat(6, minmax(110px, 1fr)); gap: 10px; }
+    h2 { grid-column: 1 / -1; margin: 0; font-size: 18px; }
+    input, textarea { background: #111014; color: #f7f1e8; border: 1px solid #34313a; border-radius: 6px; padding: 9px; min-width: 0; }
+    textarea { grid-column: span 3; min-height: 58px; }
+    button { border: 1px solid #5a4a32; background: #f3d38a; color: #17120c; border-radius: 6px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+    .insights { display: grid; grid-template-columns: repeat(3, minmax(220px, 1fr)); gap: 12px; }
+    .insights form { display: block; }
+    .insights ul { margin: 8px 0 0; padding-left: 20px; }
+    .insights li { margin: 7px 0; color: #d8d1c4; }
+    code { color: #f3d38a; }
+    @media (max-width: 920px) { form { grid-template-columns: 1fr; } textarea { grid-column: auto; } }
+    @media (max-width: 920px) { .insights { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">Back</a>
+    <h1>Pilot Metrics</h1>
+  </header>
+  <main>
+    <section class="summary">
+      <div>Total: {{ summary.total }}</div>
+      <div>Published: {{ summary.published }}</div>
+      <div>Best Score: {{ summary.best_score }}</div>
+      <div>Best Topic: {{ summary.best_topic or 'None yet' }}</div>
+    </section>
+    <section class="insights">
+      <article>
+        <h2>Next Moves</h2>
+        <ul>
+          {% for item in insights.recommendations %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+        <form action="/metrics/insights" method="post">
+          <button type="submit">Write Insights Report</button>
+        </form>
+      </article>
+      <article>
+        <h2>Top Signals</h2>
+        <ul>
+          {% for theme in insights.themes %}
+            <li><code>{{ theme[0] }}</code> × {{ theme[1] }}</li>
+          {% else %}
+            <li>No repeated signals yet</li>
+          {% endfor %}
+        </ul>
+      </article>
+      <article>
+        <h2>Next Slate</h2>
+        <ul>
+          {% for topic in next_topics %}
+            <li>{{ topic }}</li>
+          {% else %}
+            <li>No next slate generated yet</li>
+          {% endfor %}
+        </ul>
+        <form action="/metrics/next-slate" method="post">
+          <button type="submit">Generate Next Slate</button>
+        </form>
+        <form action="/metrics/next-batch" method="post">
+          <input name="limit" type="number" min="1" max="10" value="3" aria-label="Batch size">
+          <button type="submit">Generate Next Batch</button>
+        </form>
+        <form action="/metrics/prepare-next-batch" method="post">
+          <input name="limit" type="number" min="1" max="10" value="3" aria-label="Prepare count">
+          <button type="submit">Prepare Next Batch</button>
+        </form>
+        <form action="/metrics/render-next-batch" method="post">
+          <input name="limit" type="number" min="1" max="10" value="1" aria-label="Render count">
+          <button type="submit">Render Next Batch</button>
+        </form>
+        <form action="/metrics/render-next-batch" method="post">
+          <input name="limit" type="number" min="1" max="10" value="1" aria-label="Captioned render count">
+          <input type="hidden" name="captions" value="true">
+          <button type="submit">Render Captioned Batch</button>
+        </form>
+        <form action="/metrics/publish-next-batch" method="post">
+          <button type="submit">Publish Next Batch</button>
+        </form>
+      </article>
+    </section>
+    {% for row in rows %}
+      <article>
+        <form action="/metrics/{{ row.topic }}" method="post">
+          <h2>{{ row.topic }}</h2>
+          <input name="title" value="{{ row.title }}" placeholder="Title">
+          <input name="thumbnail_concept" value="{{ row.thumbnail_concept }}" placeholder="Thumbnail concept">
+          <input name="publish_date" value="{{ row.publish_date }}" placeholder="YYYY-MM-DD">
+          <input name="views" value="{{ row.views }}" placeholder="Views">
+          <input name="ctr_percent" value="{{ row.ctr_percent }}" placeholder="CTR %">
+          <input name="average_view_duration_seconds" value="{{ row.average_view_duration_seconds }}" placeholder="Avg view sec">
+          <input name="retention_30s_percent" value="{{ row.retention_30s_percent }}" placeholder="30s retention %">
+          <input name="retention_50_percent_timestamp" value="{{ row.retention_50_percent_timestamp }}" placeholder="50% drop time">
+          <textarea name="comments_signal" placeholder="Comments signal">{{ row.comments_signal }}</textarea>
+          <textarea name="winning_notes" placeholder="Winning notes">{{ row.winning_notes }}</textarea>
+          <button type="submit">Save</button>
+        </form>
+      </article>
+    {% endfor %}
+  </main>
+</body>
+</html>

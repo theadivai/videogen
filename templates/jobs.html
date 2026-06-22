@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Render Jobs</title>
+  <style>
+    body { margin: 0; background: #111014; color: #f7f1e8; font-family: Arial, sans-serif; }
+    header, main { padding: 24px 32px; }
+    header { border-bottom: 1px solid #302d35; }
+    a { color: #f3d38a; text-decoration: none; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; background: #18171d; border: 1px solid #34313a; }
+    th, td { padding: 10px; border-bottom: 1px solid #302d35; text-align: left; vertical-align: top; }
+    code { color: #f3d38a; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">Back</a>
+    <h1>Jobs</h1>
+  </header>
+  <main>
+    <table>
+      <thead><tr><th>ID</th><th>Kind</th><th>Status</th><th>Payload</th><th>Updated</th></tr></thead>
+      <tbody>
+        {% for job in jobs %}
+          <tr>
+            <td>{{ job.id }}</td>
+            <td>{{ job.kind }}</td>
+            <td>{{ job.status }}</td>
+            <td><code>{{ job.payload }}</code></td>
+            <td>{{ job.updated_at }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

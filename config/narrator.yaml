@@ -1,0 +1,15 @@
+name: Aisha Raaz
+style: emotional female horror storyteller
+language: Hindi/Hinglish
+voice:
+  engine: xtts-v2
+  reference_audio: assets/voices/aisha_reference.wav
+  emotion: whisper, fear, sadness
+visual:
+  character_prompt: realistic Indian female horror narrator, expressive eyes, cinematic low light, dark traditional outfit, subtle jewelry
+  negative_prompt: cartoon, extra fingers, distorted face, blurry, plastic skin, low quality
+  framing: close-up and half-body
+video:
+  aspect_ratio: "9:16"
+  fps: 24
+  caption_style: bold yellow Hindi captions with black outline

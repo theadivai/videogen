@@ -1,0 +1,25 @@
+voice:
+  provider: piper
+  command: "piper --model {piper_model} --output_file {output_file} < {text_file}"
+  piper_model: models/voices/hi_IN-rohan-medium.onnx
+
+voice_xtts:
+  provider: dry-run
+  command: "python -m TTS.bin.synthesize --model_name tts_models/multilingual/multi-dataset/xtts_v2 --text-file {text_file} --speaker_wav {reference_audio} --language_idx hi --out_path {output_file}"
+  reference_audio: assets/voices/aisha_reference.wav
+
+image:
+  provider: comfyui
+  server: "http://127.0.0.1:8188"
+  workflow: workflows/sd15_text_to_image_api.json
+  checkpoint: external/ComfyUI/models/checkpoints/v1-5-pruned-emaonly-fp16.safetensors
+  command: "PYTHONPATH=src python3 -m horror_factory.cli images {project_dir} --provider comfyui --workflow workflows/sd15_text_to_image_api.json"
+
+lipsync:
+  provider: liveportrait
+  driving_file: external/LivePortrait/assets/examples/driving/d0.mp4
+  command: "bin/liveportrait inference.py --source {avatar_image} --driving {driving_file} --output-dir {output_dir} --flag-force-cpu --no-flag-use-half-precision"
+
+render:
+  provider: ffmpeg
+  command: "ffmpeg -y -f concat -safe 0 -i {render_list} -i {music_file} -shortest -c:v libx264 -c:a aac {output_file}"

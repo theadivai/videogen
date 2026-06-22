@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec "$ROOT/bin/comfyui" --listen 127.0.0.1 --port 8188 --cpu --use-split-cross-attention --disable-auto-launch "$@"

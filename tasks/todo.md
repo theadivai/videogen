@@ -1,0 +1,237 @@
+# Todo
+
+- [x] Scaffold project structure and documentation
+- [x] Implement local MVP pipeline CLI
+- [x] Add sample configuration and templates
+- [x] Verify CLI runs end-to-end
+- [x] Add local AI tool adapter interfaces
+- [x] Add pilot production checklist and runbook
+- [x] Verify adapter commands and docs
+- [x] Add 10-video pilot batch input
+- [x] Add batch generation and metrics tracker CLI
+- [x] Verify batch workflow
+- [x] Add local storyboard asset generation
+- [x] Add preview timeline HTML output
+- [x] Verify generated storyboard package
+- [x] Add production readiness checker
+- [x] Add missing-tool and missing-asset reporting
+- [x] Verify readiness reports on sample and pilot outputs
+- [x] Add local placeholder media generation
+- [x] Generate placeholder voice/music/avatar assets
+- [x] Verify readiness improves after placeholders
+- [x] Add final render export scripts
+- [x] Add browser playback page with scene audio
+- [x] Verify render export package
+- [x] Install local FFmpeg wrapper
+- [x] Render and verify sample MP4
+- [x] Add render runner CLI
+- [x] Support batch dry-run and limited renders
+- [x] Verify one pilot package render
+- [x] Add upload packaging and thumbnail generation
+- [x] Add title/description/tags metadata output
+- [x] Verify sample and pilot packaging
+- [x] Add local FastAPI dashboard
+- [x] Add package library/detail pages and static asset serving
+- [x] Verify dashboard endpoints
+- [x] Add dashboard create-story action
+- [x] Add dashboard package/render actions
+- [x] Verify dashboard action flow
+- [x] Add metrics CSV read/write helpers
+- [x] Add dashboard metrics page and edit forms
+- [x] Verify metrics update flow
+- [x] Add macOS local voice synthesis
+- [x] Add voice CLI command and dashboard action
+- [x] Verify spoken narration render
+- [x] Add burned subtitle render export
+- [x] Add captioned render CLI/dashboard action
+- [x] Verify captioned MP4 output
+- [x] Add SQLite job queue
+- [x] Make dashboard voice/render actions asynchronous
+- [x] Verify job enqueue and completion
+- [x] Add duplicate active job protection
+- [x] Surface active job state in dashboard
+- [x] Verify duplicate enqueue guard
+- [x] Add local publish bundle exporter
+- [x] Add dashboard publish bundle action
+- [x] Verify publish bundle zip contents
+- [x] Add pilot metrics insight report
+- [x] Surface next-production recommendations in dashboard
+- [x] Verify insights CLI and API
+- [x] Add next topic slate generator
+- [x] Surface next slate in dashboard
+- [x] Verify next-slate CLI and API
+- [x] Add limited next-batch package generation
+- [x] Add dashboard next-batch action
+- [x] Verify next-batch CLI and API
+- [x] Add batch preparation orchestration
+- [x] Add dashboard prepare-next-batch action
+- [x] Verify prepared next-batch package assets
+- [x] Add async next-batch render action
+- [x] Add next-batch render API endpoint
+- [x] Verify next-batch MP4 render
+- [x] Add next-batch publish action
+- [x] Add next-batch publish API endpoint
+- [x] Verify next-batch publish bundle
+- [x] Add Piper voice provider integration
+- [x] Surface Piper in CLI/dashboard/readiness docs
+- [x] Verify voice fallback and Piper setup detection
+- [x] Install Piper runtime and Hindi voice model
+- [x] Verify CLI Piper synthesis
+- [x] Verify dashboard Piper synthesis
+- [x] Add image provider interface
+- [x] Add ComfyUI handoff and readiness detection
+- [x] Verify storyboard fallback when ComfyUI is unavailable
+- [x] Install local ComfyUI runtime
+- [x] Add ComfyUI launcher and workflow placeholder
+- [x] Verify ComfyUI API handoff
+- [x] Add real SD1.5 ComfyUI workflow and checkpoint
+- [x] Add ComfyUI diagnostics for API/model/workflow readiness
+- [x] Verify real ComfyUI render or document local runtime blocker
+- [x] Add lip-sync provider command runner
+- [x] Add lip-sync CLI and dry-run verification
+- [x] Document LivePortrait/SadTalker integration path
+- [x] Add consistent female host identity library
+- [x] Generate host avatar/prompts/expression assets per package
+- [x] Verify host assets feed lip-sync dry-run inputs
+- [x] Install local LivePortrait checkout
+- [x] Create LivePortrait isolated runtime/check command
+- [x] Verify lip-sync diagnostics against installed backend
+- [x] Add host face-detection validation
+- [x] Gate LivePortrait execution on detectable host face
+- [x] Verify validation on placeholder and sample face assets
+- [x] Add validated host portrait import command
+- [x] Preserve generated placeholder avatar before import
+- [x] Verify imported host portrait feeds LivePortrait preflight
+- [x] Add host/LivePortrait checks to readiness report
+- [x] Classify lip-sync readiness as optional quality gate
+- [x] Verify readiness catches missing imported portrait provenance
+- [x] Add dashboard host asset/import actions
+- [x] Add dashboard lip-sync dry-run and execute actions
+- [x] Verify dashboard host/lip-sync endpoints
+- [x] Add full-body presenter planning assets
+- [x] Add presenter CLI/dashboard action
+- [x] Add optional presenter readiness visibility
+- [x] Add AI production gate report
+- [x] Add production-gate CLI/dashboard action
+- [x] Verify production gate on smoke package
+- [x] Run bounded ComfyUI one-scene production image attempt
+- [x] Capture ComfyUI runtime blocker or production image success
+- [x] Update production gate after ComfyUI attempt
+- [x] Repair full ComfyUI venv sparse dependency files
+- [x] Verify strict ComfyUI one-scene render succeeds
+- [x] Confirm smoke package production gate passes
+- [x] Add resumable ComfyUI scene image generation
+- [x] Add dashboard next-missing ComfyUI image action
+- [x] Verify image resume controls without long render
+- [x] Generate all smoke package scene images with ComfyUI
+- [x] Rebuild smoke package MP4 and publish bundle with ComfyUI images
+- [x] Verify smoke package production gate passes with all ComfyUI scenes
+- [x] Add resumable lip-sync scene generation
+- [x] Add lip-sync output completeness tracking
+- [x] Verify lip-sync resume controls on a fresh smoke package
+- [x] Add lip-sync driving-file override
+- [x] Repair LivePortrait venv sparse dependency files
+- [x] Verify short-driver LivePortrait run reaches 25-frame animation
+- [x] Add FFmpeg still-host fallback provider
+- [x] Generate real host_scene MP4 baseline outputs
+- [x] Verify lip-sync output gate passes with fallback videos
+- [x] Add host-video render export
+- [x] Add render --host CLI support
+- [x] Verify final_host MP4 from host_scene outputs
+
+# Review
+
+- Initial CLI run generated a 10-scene package under `outputs/rajasthan-ki-2-dayan`.
+- Local draft generation needed less repetition in later scenes, so the extender now rotates through varied horror beats.
+- Final verification: `python3 -m compileall src` passed and `PYTHONPATH=src python3 -m horror_factory.cli create --topic 'Rajasthan ki 2 dayan' --language 'Hindi/Hinglish' --duration-minutes 5` generated a 9-scene package.
+- Added `config/tools.yaml`, `src/horror_factory/tools.py`, and the `commands` CLI to print local XTTS/ComfyUI/LivePortrait/FFmpeg command templates.
+- Fixed stale regenerated scene files by clearing old scene artifacts before writing a production package.
+- Adapter verification: compile passed, sample regeneration produced 9 scenes, and the command adapter produced 9 voice commands.
+- Added `config/pilot_topics.txt`, `src/horror_factory/pilot.py`, and the `pilot-batch` CLI to generate the first 10 validation packages plus `outputs/pilot/pilot_metrics.csv`.
+- Batch verification: compile passed, pilot batch generated 10 package folders, and the CSV includes topic, CTR, retention, comments, and winning-notes fields.
+- Added `src/horror_factory/assets.py`, `storyboard`, and `storyboards` CLI commands to generate dependency-free SVG scene panels, `render_list.txt`, and `preview.html`.
+- Storyboard verification: compile passed, the sample package generated 9 SVG panels, and the pilot batch generated 10 preview pages with 90 total SVG panels.
+- Added `src/horror_factory/readiness.py`, `readiness` CLI command, and `docs/local-tool-setup.md` to report missing assets and local tools before final rendering.
+- Readiness verification: compile passed, the sample report flags missing voice WAVs, music, avatar, FFmpeg, Ollama, and ComfyUI, and 11 `readiness.md` reports were written across sample plus pilot outputs.
+- Added `src/horror_factory/placeholders.py` and the `placeholders` CLI command to generate local scene WAVs, `music.wav`, `avatar.svg`, and placeholder notes.
+- Optimized placeholder WAV generation after the first batch run was too slow by reusing one-second tone frames.
+- Placeholder verification: compile passed, sample package wrote 12 placeholder files, pilot batch wrote 120 files, and readiness now shows voice, music, and avatar assets present with FFmpeg as the remaining required blocker.
+- Added `src/horror_factory/export.py` and the `export-render` CLI command to create `render_final.sh`, `audio_list.txt`, `playback.html`, and `render_export.md`.
+- Render export verification: compile passed, sample export wrote 4 files, pilot batch wrote 40 files, `render_final.sh` is executable, and `bash -n` passed.
+- Installed FFmpeg via `imageio-ffmpeg`, added `bin/ffmpeg`, and verified `ffmpeg -version` with the local wrapper.
+- Initial FFmpeg render exposed missing SVG decoding, so storyboard generation now also writes PNG panels and render export uses PNG inputs.
+- Render verification: `outputs/rajasthan-ki-2-dayan/final.mp4` was created successfully as a 4:30, 1080x1920, 24 fps H.264/AAC MP4.
+- Readiness verification with local FFmpeg now reports the sample package as final-render ready, with Ollama and ComfyUI listed only as optional missing tools.
+- Added `src/horror_factory/render.py` and the `render` CLI command with single-package, batch, dry-run, and `--limit` support.
+- Render runner verification: pilot dry-run found 10 renderable packages, a relative-path bug was fixed, and `outputs/pilot/barish-wali-raat-ka-mehmaan/final.mp4` rendered successfully as a 4:30, 1080x1920, 24 fps H.264/AAC MP4.
+- Added `config/prompt_library.yaml`, `src/horror_factory/package.py`, and the `package` CLI command to generate `thumbnail.png`, `upload_metadata.md`, and `quality_checklist.md`.
+- Packaging verification: compile passed, sample package wrote 3 files, pilot batch wrote 30 files, thumbnails are 1280x720, and all 10 pilot packages now include upload metadata and quality checklists.
+- Added `src/horror_factory/dashboard.py` plus `templates/index.html` and `templates/package.html` for a local FastAPI production dashboard.
+- Dashboard verification: compile passed, `/` renders the package library, `/api/packages` returns 11 packages, detail pages embed thumbnails/readiness/final MP4s, and static output files are served under `/outputs`.
+- Fixed dashboard readiness by adding local `bin/ffmpeg` to `PATH` and counting only canonical scene asset filenames.
+- Added dashboard form actions for creating a story, refreshing package metadata, and rendering a preview MP4 from the package detail page.
+- Installed and recorded `python-multipart` for FastAPI form handling.
+- Dashboard action verification: created `outputs/test-haveli-dashboard`, refreshed packaging, rendered `final.mp4`, and verified the API reports the package as ready with a 1:12, 1080x1920, 24 fps H.264/AAC MP4.
+- Added `src/horror_factory/metrics.py`, `/metrics`, `/api/metrics`, and editable dashboard forms for the pilot metrics CSV.
+- Metrics verification: updated the `Rajasthan ki 2 dayan` row through the dashboard endpoint, confirmed `outputs/pilot/pilot_metrics.csv` persisted the values, and verified `/api/metrics` reports 10 rows, 1 published pilot, and a computed best-score summary.
+- Added `src/horror_factory/voice.py`, the `voice` CLI command, and a dashboard `Generate Voice` action using macOS `say` plus FFmpeg conversion to WAV.
+- Voice verification: generated spoken narration for `outputs/test-haveli-dashboard`, rendered a final MP4 with the new WAV files, verified the MP4 metadata, and confirmed the dashboard voice form redirects successfully.
+- Added burn-caption SRT generation, `render_captioned.sh`, CLI `render --captions`, and a dashboard `Render Captioned MP4` action.
+- Caption verification: initial caption burn exposed oversized full-scene captions, so burn captions now split narration into short timed chunks with fractional SRT timestamps.
+- Rendered `outputs/test-haveli-captions/final_captioned.mp4`, verified H.264/AAC metadata, extracted `caption_check.png`, and visually confirmed readable burned captions.
+- Added `src/horror_factory/jobs.py`, a SQLite job store at `data/jobs.sqlite3`, `/jobs`, `/api/jobs`, and asynchronous dashboard workers for voice/render actions.
+- Queue verification: dashboard actions now return immediately, interrupted running jobs are marked failed on startup, and job `13` completed a captioned render for `outputs/test-haveli-captions/final_captioned.mp4`.
+- Added active-job duplicate protection for render and voice dashboard actions, plus an active-job banner on package detail pages.
+- Duplicate guard verification: two identical captioned render POSTs returned `303`, only one new job (`17`) was created, the package page showed the active job banner, and job `17` completed successfully.
+- Added `src/horror_factory/publish.py`, the `publish-bundle` CLI command, and a dashboard `Build Publish Bundle` action for upload-ready local zip exports.
+- Publish verification: created `outputs/test-haveli-captions/publish_bundle.zip`, confirmed it contains the captioned MP4, thumbnail, upload metadata, captions, checklist, and `publish_manifest.json`, and verified the dashboard action returns `303` with the zip visible on the package page.
+- Added pilot performance insights in `src/horror_factory/metrics.py`, the `insights` CLI command, `/api/insights`, a dashboard recommendations panel, and a `Write Insights Report` action.
+- Insights verification: `outputs/pilot/pilot_insights.md` was generated from the CSV, `/api/insights` returns the top pilot and recommendations, `/metrics` shows next moves/top signals, and the dashboard report action returns `303`.
+- Added `src/horror_factory/slate.py`, the `next-slate` CLI command, `/api/next-slate`, and a dashboard `Next Slate` panel with a `Generate Next Slate` action.
+- Next-slate verification: generated 10 topics in `outputs/pilot/next_topics.txt`, confirmed `/api/next-slate` returns them, `/metrics` displays them, and the dashboard generation action returns `303`.
+- Added `--limit` support to `pilot-batch`, a dashboard `Generate Next Batch` action, and `/api/next-batch` for packages created from `outputs/pilot/next_topics.txt`.
+- Next-batch verification: CLI `pilot-batch --topics outputs/pilot/next_topics.txt --output-root outputs/pilot-next-check --limit 2` created exactly 2 packages and 2 metrics rows; dashboard `POST /metrics/next-batch` with `limit=1` created one package under `outputs/pilot-next`, visible through `/api/next-batch` and `/api/packages`.
+- Added `src/horror_factory/prepare.py`, the `prepare-batch` CLI command, dashboard `Prepare Next Batch` action, and `/api/next-batch/prepare` to run storyboard, placeholders, render export, packaging, and readiness over batch packages.
+- Preparation verification: `prepare-batch outputs/pilot-next --limit 1` prepared 1 package with 22 files, including thumbnail, metadata, preview, playback, readiness, render scripts, placeholder audio/avatar, and 9 scene PNGs; dashboard and API prepare actions completed successfully.
+- Added async next-batch rendering through dashboard `Render Next Batch` / `Render Captioned Batch` actions and `/api/next-batch/render`, backed by the SQLite job queue with duplicate protection.
+- Render verification: `/api/next-batch/render` created job `19`, job `19` completed, and `outputs/pilot-next/rajasthan-ki-2-dayan-ka-teesra-saaya/final.mp4` validates as a 4:30, 1080x1920, 24 fps H.264/AAC MP4.
+- Added dashboard `Publish Next Batch` action and `/api/next-batch/publish` to create upload-ready zip bundles for rendered next-batch packages.
+- Next-batch publish verification: created `outputs/pilot-next/rajasthan-ki-2-dayan-ka-teesra-saaya/publish_bundle.zip`, confirmed the API returns the bundle path, the package API lists it, and the zip contains `final.mp4`, `thumbnail.png`, upload metadata, captions, checklist, readiness, and `publish_manifest.json`.
+- Added Piper voice provider support in `src/horror_factory/voice.py`, `--provider piper --piper-model ...` CLI flags, provider-aware dashboard voice jobs, Piper readiness reporting, and setup docs.
+- Voice verification: `say` fallback still generated scene WAVs and dashboard job `20` completed with `provider=say`; Piper currently reports a clear setup error because no `piper`/`piper-tts` binary is installed in this environment.
+- Installed `piper-tts` through `pip --user`, added a local `bin/piper` wrapper, downloaded `models/voices/hi_IN-rohan-medium.onnx` plus its config, and updated docs/config to use the installed Hindi model.
+- Piper verification: direct smoke test wrote `/tmp/piper_smoke.wav`, CLI Piper synthesis wrote 7 files for `outputs/test-haveli-dashboard`, dashboard job `22` completed with `provider=piper`, and `scene_01.wav` validates as 22050 Hz mono PCM audio.
+- Added `src/horror_factory/images.py`, the `images` CLI command, ComfyUI API health detection, config/docs for the ComfyUI provider, and storyboard fallback notes.
+- Image provider verification: storyboard provider wrote 6 scene PNGs for `outputs/test-haveli-dashboard`, readiness reports ComfyUI API unavailable at `127.0.0.1:8188`, `--no-fallback` raises a clear ComfyUI connection error, and default ComfyUI mode falls back to storyboard images with `image_generation.md`.
+- Installed ComfyUI under `external/ComfyUI` using an isolated Python 3.11 `uv` venv, added `bin/comfyui`, and verified the local API at `http://127.0.0.1:8188/system_stats`.
+- Added `workflows/sdxl_horror_background.json` as a placeholder workflow and verified `PYTHONPATH=src python3 -m horror_factory.cli images outputs/comfyui-test-dayan --provider comfyui --workflow workflows/sdxl_horror_background.json` writes 6 ComfyUI prompt handoff files while the server is running.
+- Downloaded `v1-5-pruned-emaonly-fp16.safetensors` to `external/ComfyUI/models/checkpoints/`, added the real ComfyUI API workflow at `workflows/sd15_text_to_image_api.json`, and upgraded `src/horror_factory/images.py` to submit `/prompt`, poll `/history`, and download `/view` image outputs.
+- Added `comfyui-check`, `bin/comfyui-cpu`, and updated config/docs to use the real SD1.5 workflow. Verification: Python compile passed, `comfyui-check` reports root/venv/checkpoint/workflow as OK, `--no-fallback` fails clearly when the API is offline, and fallback generation still writes scene PNGs.
+- Real ComfyUI rendering is currently blocked by the local CPU-only 8 GB ComfyUI process not binding to `127.0.0.1:8188` after restart; installed files are ready, but the runtime server must finish startup before the strict one-scene render can pass.
+- Added `src/horror_factory/lipsync.py` plus the `lipsync` CLI command to write dry-run commands or execute configured LivePortrait/SadTalker-style commands per scene, with avatar/WAV input validation and output MP4 validation.
+- Lip-sync verification: Python compile passed, `lipsync outputs/comfyui-test-dayan --limit 1` wrote `lipsync_commands.md`, execute mode fails clearly when `avatar.png` and `narration/scene_01.wav` are missing, and the legacy `commands` helper now points at `narration/scene_01.wav` and `lipsync/host_scene_01.mp4`.
+- Added `src/horror_factory/host.py`, automatic host asset generation during package creation, and the `host-assets` CLI command. Each package now gets `host_identity.json`, `host_identity.md`, `host_expression_prompts.json`, and `avatar.png` for a consistent Aisha Raaz identity/expression library.
+- Host/lip-sync verification: generated host assets for `outputs/comfyui-test-dayan`, visually checked `avatar.png`, generated Piper scene WAVs, confirmed `lipsync` dry-run uses `avatar.png` plus `scene_01.wav`, and added `lipsync-check` to report the missing `external/LivePortrait/inference.py` integration cleanly.
+- Installed LivePortrait under `external/LivePortrait`, created `external/LivePortrait/.venv` with macOS dependencies plus `requests`, added `bin/liveportrait`, downloaded required human pretrained weights, and updated `config/tools.yaml` to use LivePortrait's real `--output-dir` interface with a bundled driving video.
+- LivePortrait verification: imports and `inference.py --help` pass, `lipsync-check` reports executable/script/driving video OK, a smoke package loads all model weights and starts inference. The generated placeholder avatar fails face detection, while LivePortrait's sample human face gets through face detection and begins 78-frame CPU inference; CPU render was manually stopped after several minutes with no output, so the remaining blocker is practical CPU runtime and production-quality detectable host imagery.
+- Added `host-check` and `lipsync --validate-face`, backed by OpenCV face detection with fallback to the LivePortrait venv. Verification: the LivePortrait sample avatar passes face detection, validated lip-sync execution starts LivePortrait and times out cleanly with `--timeout-seconds 5`, and non-detectable placeholder avatars are blocked before expensive inference.
+- Added `host-import` to copy a self-owned portrait into a package as `avatar.png`, preserve the generated placeholder as `avatar_placeholder.png`, validate the imported portrait, and write `avatar_source.md`. Verification: imported LivePortrait's sample source into `outputs/liveportrait-smoke-test-dayan`, `host-check` passed, lip-sync dry-run used the imported avatar, and validated execution reached LivePortrait model loading before the intentional 5-second timeout.
+- Added host and LivePortrait optional checks to readiness reports: `host face optional`, `avatar source optional`, and `liveportrait optional`. Verification: the imported smoke package reports all three OK, while a newly generated package without `host-import` reports missing `avatar_source.md` provenance without blocking placeholder render readiness.
+- Added dashboard package actions for `host-assets`, `host-import`, lip-sync command generation, and async validated LivePortrait execution. Package file links now include host identity, avatar provenance, avatar images, and `lipsync_commands.md`. Verification: FastAPI TestClient confirmed all routes return redirects, package API still returns 200, and the package page renders the new controls and file links.
+- Added `src/horror_factory/presenter.py`, the `presenter-assets` CLI command, a dashboard `Generate Presenter Assets` action, file links for presenter outputs, and `presenter optional` readiness. Verification: generated `presenter_prompts.json`, `presenter_handoff.md`, and `presenter_shotlist.csv` for the smoke package; readiness reports presenter assets OK; dashboard route returns 303 and package page shows the action/files.
+- Added `src/horror_factory/gates.py`, the `production-gate` CLI command, a dashboard `Write Production Gate` action, and `production_gate.md` file visibility. The gate separates placeholder render readiness from AI-production readiness by checking provider voice evidence, ComfyUI image provenance, imported host provenance, LivePortrait setup, final/publish bundle outputs, and optional presenter handoff assets.
+- Repaired the ComfyUI venv after Torch and other package files were cache-linked/sparse (`libtorch_cpu.dylib` initially showed 0 allocated bytes and failed/hung during import). A narrow Torch reinstall fixed Torch import; a full `uv pip install --reinstall --no-cache --link-mode=copy -r external/ComfyUI/requirements.txt` repair fixed ComfyUI startup. Added a `torch runtime` line to `comfyui-check`; diagnostics now report root, venv, checkpoint, Torch runtime, workflow, API, and API checkpoint OK when the server is running.
+- Real ComfyUI verification passed: `bin/comfyui-cpu` started the API at `127.0.0.1:8188`, `images outputs/liveportrait-smoke-test-dayan --provider comfyui --workflow workflows/sd15_text_to_image_api.json --no-fallback --limit 1` generated `images/scene_01.png` as a 512x768 PNG, and `image_generation.md` records `Provider: comfyui`. CPU rendering is practical only for smoke tests: 6 SD1.5 steps took about 10 minutes before decode/save.
+- The production gate initially passed after the first ComfyUI scene because it only checked provider provenance; this was later tightened to require every scene image in the ComfyUI report.
+- Added resumable image generation with `--missing-only` and `--start-scene`, plus an async dashboard image job for generating the next missing ComfyUI scenes. Verification: resume selection correctly skips `images/scene_01.png` from the ComfyUI report and selects scene 2 next; storyboard `--missing-only` no longer rewrites the ComfyUI report when it writes zero files; strict ComfyUI resume fails clearly when the API is offline.
+- Tightened the production gate so AI image readiness requires every scene image to be recorded in `image_generation.md` with `Provider: comfyui`, not merely that PNG files exist. The smoke package now truthfully reports scenes 2-6 as missing production ComfyUI images because only scene 1 has been generated by ComfyUI so far.
+- Completed the full ComfyUI image pass for `outputs/liveportrait-smoke-test-dayan`: scenes 1-6 are all 512x768 ComfyUI PNGs and `image_generation.md` records every scene. Rebuilt `final.mp4`, refreshed package assets, rebuilt `publish_bundle.zip`, and reran `production-gate`; the smoke package now reports `Status: AI-production ready.`
+- Added resumable lip-sync controls with `--missing-only` and `--start-scene`, plus `lipsync_status.md` to track actual `lipsync/host_scene_XX.mp4` outputs. The production gate now has a separate optional `lip-sync outputs ready` check, so it distinguishes LivePortrait backend readiness from completed host video outputs.
+- Verification: created `outputs/lip-sync-resume-test-dayan`, prepared local assets, imported a detectable LivePortrait sample portrait, generated dry-run lip-sync commands for missing scenes, and confirmed `lipsync_status.md` lists all six missing host MP4s. A bounded `--execute --timeout-seconds 20` run reached LivePortrait model loading, face/landmark warmup, source image loading, driving video loading, and driving motion template creation before timing out on CPU; no LivePortrait process was left running.
+- Added `--driving-file` for lip-sync so short smoke-test drivers can be used without editing `config/tools.yaml`. Created `outputs/lipsync-smoke-assets/d0_1s.mp4`, a 1-second LivePortrait driver, and verified generated commands point to the override.
+- Repaired the LivePortrait venv after finding 1715 sparse/cache-linked package files causing very slow imports. Reinstalled macOS requirements with `uv pip install --reinstall --no-cache --link-mode=copy --index-strategy unsafe-best-match -r external/LivePortrait/requirements_macOS.txt requests`; Torch import now completes and LivePortrait reaches the real animation path with the short driver.
+- Short-driver LivePortrait execution now uses `outputs/lipsync-smoke-assets/d0_1s.mp4` and reports a 25-frame animation instead of 78 frames. It still timed out at 240 seconds on CPU before producing `host_scene_01.mp4`, so the remaining practical blocker for real lip-sync output is CPU runtime/GPU availability, not missing weights/configuration.
+- Added an explicit FFmpeg still-host fallback via `lipsync --provider still --execute`. It creates `lipsync/host_scene_XX.mp4` from `avatar.png` and each scene WAV, writes `lipsync_generation.md` with `Provider: still`, and preserves the separate LivePortrait backend path for real lip-sync.
+- Verification: generated all six baseline host MP4s for `outputs/lip-sync-resume-test-dayan`; `lipsync_status.md` marks scenes 1-6 OK, `lipsync_generation.md` lists all six files, `host_scene_01.mp4` validates as 1080x1920 H.264/AAC, and the production gate now marks optional `lip-sync outputs ready` as OK.
+- Added host-video final rendering: `export-render` now writes `host_video_list.txt` and `render_host.sh`, and the CLI supports `render --host` to concatenate `lipsync/host_scene_XX.mp4` files into `final_host.mp4` with background music mixed in.
+- Verification: `render outputs/lip-sync-resume-test-dayan --host --ffmpeg-dir bin` created `final_host.mp4`, validated as 1080x1920 H.264/AAC with 1:23 duration. Publish bundles now select/include `final_host.mp4` when available, and the production gate counts `final_host.mp4` as a valid publish video.

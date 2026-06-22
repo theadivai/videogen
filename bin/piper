@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec /Users/rapidinnovation/Library/Python/3.9/bin/piper "$@"

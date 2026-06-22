@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horror Narrator Factory</title>
+  <style>
+    body { margin: 0; background: #111014; color: #f7f1e8; font-family: Arial, sans-serif; }
+    header { padding: 24px 32px; border-bottom: 1px solid #302d35; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    h1 { margin: 0; font-size: 24px; }
+    form { padding: 18px 32px; border-bottom: 1px solid #302d35; display: grid; grid-template-columns: minmax(220px, 1fr) 170px 120px minmax(220px, 1fr) auto; gap: 10px; }
+    input { background: #18171d; color: #f7f1e8; border: 1px solid #34313a; border-radius: 6px; padding: 10px; min-width: 0; }
+    button { border: 1px solid #5a4a32; background: #f3d38a; color: #17120c; border-radius: 6px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+    main { padding: 24px 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    article { border: 1px solid #34313a; background: #18171d; border-radius: 8px; overflow: hidden; }
+    img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #08080b; display: block; }
+    .body { padding: 14px; }
+    h2 { font-size: 17px; margin: 0 0 10px; line-height: 1.25; }
+    p { margin: 4px 0; color: #cfc7bc; font-size: 14px; }
+    a { color: #f3d38a; text-decoration: none; font-weight: 700; }
+    .status { color: #90d49d; }
+    .missing { color: #f09b8f; }
+    @media (max-width: 860px) { form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Horror Narrator Factory</h1>
+    <span><a href="/metrics">Pilot Metrics</a> · <a href="/jobs">Jobs</a> · {{ packages|length }} packages</span>
+  </header>
+  <form action="/create" method="post">
+    <input name="topic" placeholder="Story topic" required>
+    <input name="language" value="Hindi/Hinglish">
+    <input name="duration_minutes" type="number" min="1" max="20" value="5">
+    <input name="narrator_style" value="emotional female horror storyteller">
+    <button type="submit">Create</button>
+  </form>
+  <main>
+    {% for package in packages %}
+      <article>
+        {% if package.thumbnail %}
+          <img src="{{ package.thumbnail_url }}" alt="{{ package.topic }} thumbnail">
+        {% endif %}
+        <div class="body">
+          <h2>{{ package.topic }}</h2>
+          <p>{{ package.scenes }} scenes · {{ package.duration_minutes }} min</p>
+          <p class="{{ 'status' if package.ready else 'missing' }}">{{ 'Ready' if package.ready else 'Needs assets' }}</p>
+          <p>{{ 'MP4 rendered' if package.final_mp4 else 'No final MP4 yet' }}</p>
+          <a href="/packages/{{ package.path }}">Open package</a>
+        </div>
+      </article>
+    {% endfor %}
+  </main>
+</body>
+</html>

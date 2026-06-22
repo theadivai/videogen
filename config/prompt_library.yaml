@@ -1,0 +1,24 @@
+background_styles:
+  haveli: "abandoned Rajasthani haveli, cracked lime walls, oil lamp, dust, moonlight, deep shadows"
+  desert: "lonely Rajasthan desert road at night, wind storm, distant village lights, cold moon"
+  ritual: "old ritual objects on stone floor, silver anklet, red bangles, ash, brass lamp"
+  narrator: "realistic Indian female horror narrator, expressive eyes, dark traditional outfit, cinematic low light"
+
+camera_effects:
+  - slow push-in
+  - subtle handheld shake
+  - candle flicker
+  - drifting fog
+  - hard cut to silence
+
+sound_motifs:
+  - low drone
+  - desert wind
+  - wooden door creak
+  - distant anklet chime
+  - heartbeat riser
+
+thumbnail_styles:
+  - "female horror narrator face, Rajasthan haveli, red warning text, high contrast"
+  - "silver anklet on dusty floor, shadow of two women, yellow horror title"
+  - "moonlit desert road, old haveli silhouette, dramatic Hindi text"

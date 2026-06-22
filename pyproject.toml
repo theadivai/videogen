@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "horror-narrator-factory"
+version = "0.1.0"
+description = "Local-first AI horror narrator production pipeline"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115.0",
+  "imageio-ffmpeg>=0.6.0",
+  "Jinja2>=3.1.0",
+  "Pillow>=11.0.0",
+  "python-multipart>=0.0.20",
+  "PyYAML>=6.0.1",
+  "uvicorn>=0.34.0",
+]
+
+[project.scripts]
+horror-factory = "horror_factory.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

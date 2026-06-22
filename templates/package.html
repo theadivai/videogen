@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ package.topic }}</title>
+  <style>
+    body { margin: 0; background: #111014; color: #f7f1e8; font-family: Arial, sans-serif; }
+    header, main { padding: 24px 32px; }
+    header { border-bottom: 1px solid #302d35; }
+    a { color: #f3d38a; text-decoration: none; font-weight: 700; }
+    form { display: inline-block; margin: 8px 8px 0 0; }
+    input, select { background: #111014; color: #f7f1e8; border: 1px solid #34313a; border-radius: 6px; padding: 9px; min-width: 0; }
+    button { border: 1px solid #5a4a32; background: #f3d38a; color: #17120c; border-radius: 6px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: 24px; align-items: start; }
+    img, video { width: 100%; background: #08080b; border: 1px solid #34313a; border-radius: 8px; }
+    section { border-top: 1px solid #302d35; padding-top: 18px; margin-top: 18px; }
+    li { margin: 7px 0; color: #d8d1c4; }
+    .ok { color: #90d49d; }
+    .bad { color: #f09b8f; }
+    .muted { color: #b9b0a3; }
+    .job-banner { margin-top: 16px; padding: 12px 14px; border: 1px solid #5a4a32; border-radius: 8px; background: #201b17; }
+    .job-banner ul { margin: 8px 0 0; padding-left: 20px; }
+    code { color: #f3d38a; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">Back</a>
+    <h1>{{ package.topic }}</h1>
+    <p>{{ manifest.language }} · {{ manifest.scenes|length }} scenes · {{ manifest.duration_minutes }} min</p>
+    <form action="/packages/{{ package.path }}/package" method="post">
+      <button type="submit">Refresh Package</button>
+    </form>
+    <form action="/packages/{{ package.path }}/publish-bundle" method="post">
+      <button type="submit">Build Publish Bundle</button>
+    </form>
+    <form action="/packages/{{ package.path }}/production-gate" method="post">
+      <button type="submit">Write Production Gate</button>
+    </form>
+    <form action="/packages/{{ package.path }}/images" method="post">
+      <input type="hidden" name="provider" value="comfyui">
+      <input type="hidden" name="missing_only" value="true">
+      <input name="limit" type="number" value="1" min="1" max="99" aria-label="Image scene limit">
+      <button type="submit">Generate ComfyUI Images</button>
+    </form>
+    <form action="/packages/{{ package.path }}/render" method="post">
+      <button type="submit">Render MP4</button>
+    </form>
+    <form action="/packages/{{ package.path }}/render" method="post">
+      <input type="hidden" name="captions" value="true">
+      <button type="submit">Render Captioned MP4</button>
+    </form>
+    <form action="/packages/{{ package.path }}/voice" method="post">
+      <select name="provider" aria-label="Voice provider">
+        <option value="say">macOS say</option>
+        <option value="piper">Piper</option>
+      </select>
+      <input name="voice" value="Aman" aria-label="Voice">
+      <input name="rate" type="number" value="150" min="90" max="240" aria-label="Rate">
+      <input name="piper_model" placeholder="Piper model .onnx path" aria-label="Piper model path">
+      <button type="submit">Generate Voice</button>
+    </form>
+    <form action="/packages/{{ package.path }}/host-assets" method="post">
+      <button type="submit">Generate Host Assets</button>
+    </form>
+    <form action="/packages/{{ package.path }}/host-import" method="post">
+      <input name="source_image" placeholder="/path/to/self-owned portrait" aria-label="Host portrait source path">
+      <input type="hidden" name="validate_face" value="true">
+      <button type="submit">Import Host Portrait</button>
+    </form>
+    <form action="/packages/{{ package.path }}/lipsync" method="post">
+      <input name="limit" type="number" value="1" min="1" max="99" aria-label="Lip-sync scene limit">
+      <button type="submit">Write Lip-Sync Commands</button>
+    </form>
+    <form action="/packages/{{ package.path }}/lipsync" method="post">
+      <input type="hidden" name="execute" value="true">
+      <input type="hidden" name="validate_face" value="true">
+      <input name="limit" type="number" value="1" min="1" max="99" aria-label="Lip-sync scene limit">
+      <input name="timeout_seconds" type="number" value="600" min="5" max="7200" aria-label="Lip-sync timeout seconds">
+      <button type="submit">Run Lip-Sync</button>
+    </form>
+    <form action="/packages/{{ package.path }}/presenter-assets" method="post">
+      <button type="submit">Generate Presenter Assets</button>
+    </form>
+    {% if active_jobs %}
+      <div class="job-banner">
+        <strong>Active jobs</strong>
+        <ul>
+          {% for job in active_jobs %}
+            <li><code>{{ job.id }}</code> {{ job.kind }} · {{ job.status }}{% if job.payload.captions is defined %} · captions {{ 'on' if job.payload.captions else 'off' }}{% endif %}{% if job.payload.provider is defined %} · {{ job.payload.provider }}{% endif %}{% if job.payload.voice is defined %} · {{ job.payload.voice }} @ {{ job.payload.rate }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+        <p class="muted">Repeated clicks reuse the active matching job.</p>
+      </div>
+    {% endif %}
+  </header>
+  <main class="grid">
+    <div>
+      {% if package.thumbnail %}
+        <img src="{{ package.thumbnail_url }}" alt="{{ package.topic }} thumbnail">
+      {% endif %}
+      {% if package.final_mp4 %}
+        <section>
+          <video src="{{ package.final_url }}" controls></video>
+        </section>
+      {% endif %}
+    </div>
+    <div>
+      <section>
+        <h2>Readiness</h2>
+        <ul>
+          {% for item in readiness %}
+            <li class="{{ 'ok' if item.ok else 'bad' }}">[{{ 'OK' if item.ok else 'MISSING' }}] {{ item.name }}: {{ item.detail }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section>
+        <h2>Files</h2>
+        <ul>
+          {% for file in files %}
+            <li><a href="{{ file.url }}">{{ file.name }}</a> <span>({{ file.size }} bytes)</span></li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section>
+        <h2>Recent Jobs</h2>
+        <ul>
+          {% for job in jobs %}
+            <li><code>{{ job.id }}</code> {{ job.kind }} · {{ job.status }} · {{ job.payload.package_path }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section>
+        <h2>Scenes</h2>
+        <ol>
+          {% for scene in manifest.scenes %}
+            <li><code>{{ scene.number }}</code> {{ scene.title }} · {{ scene.duration_seconds }}s</li>
+          {% endfor %}
+        </ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

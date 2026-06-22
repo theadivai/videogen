@@ -1,0 +1,8 @@
+{
+  "note": "Placeholder ComfyUI workflow. Replace this with an exported SDXL/Flux workflow from ComfyUI.",
+  "expected_inputs": {
+    "prompt": "{scene_prompt}",
+    "width": 1080,
+    "height": 1920
+  }
+}
