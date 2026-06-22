@@ -1,0 +1,3 @@
+# VideoGen
+
+Initial repository bootstrap.
